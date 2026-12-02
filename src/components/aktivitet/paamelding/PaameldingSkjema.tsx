@@ -122,9 +122,8 @@ const PaameldingSkjema = ({
         noValidate
         aria-label={`Påmelding til ${tittel}`}
       >
-        <Text type="small">Felt merket «obligatorisk» må fylles ut.</Text>
         <InputField
-          label="Navn (obligatorisk)"
+          label="Navn"
           id="paamelding-navn"
           value={navn}
           onChange={setNavn}
@@ -134,7 +133,7 @@ const PaameldingSkjema = ({
           required
         />
         <InputField
-          label="E-post (obligatorisk)"
+          label="E-post"
           id="paamelding-epost"
           type="email"
           value={epost}
