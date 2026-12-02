@@ -153,7 +153,7 @@ const PaameldingSkjema = ({
           autoComplete="tel"
         />
         <InputTextArea
-          label="Kommentar (valgfritt), for eksempel spørsmål eller praktiske behov"
+          label="Kommentar, spørsmål eller praktiske behov (valgfritt)"
           id="paamelding-kommentar"
           value={kommentar}
           onChange={setKommentar}
