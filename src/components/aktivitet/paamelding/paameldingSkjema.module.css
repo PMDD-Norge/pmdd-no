@@ -48,3 +48,25 @@
 .feil:focus {
   outline: none;
 }
+
+.personvern {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-XS, 0.5rem);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #e3f6f0;
+  background: #f7fcfa;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+.personvernListe {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}

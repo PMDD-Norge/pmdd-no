@@ -170,14 +170,54 @@ const PaameldingSkjema = ({
           autoComplete="off"
           aria-hidden="true"
         />
-        <Text type="small">
-          Opplysningene brukes til å administrere påmeldingen til denne
-          aktiviteten, og deles med ansvarlig for aktiviteten. Les mer i{" "}
-          <Link href="/personvern" className={styles.lenke}>
-            personvernerklæringen
-          </Link>
-          .
-        </Text>
+        <section
+          className={styles.personvern}
+          aria-labelledby="paamelding-personvern"
+        >
+          <h3 id="paamelding-personvern">
+            <Text type="label" as="span">
+              Slik behandler vi opplysningene dine
+            </Text>
+          </h3>
+          <ul className={styles.personvernListe}>
+            <li>
+              <Text type="small" as="span">
+                PMDD Norge er ansvarlig for opplysningene du oppgir her.
+              </Text>
+            </li>
+            <li>
+              <Text type="small" as="span">
+                Vi bruker dem kun til påmeldingen: å registrere deg, sende
+                bekreftelse og praktisk informasjon.
+              </Text>
+            </li>
+            <li>
+              <Text type="small" as="span">
+                De deles med ansvarlig for aktiviteten, som kan være en person
+                utenfor styret.
+              </Text>
+            </li>
+            <li>
+              <Text type="small" as="span">
+                Opplysningene slettes senest 6 måneder etter at aktiviteten er
+                avholdt.
+              </Text>
+            </li>
+            <li>
+              <Text type="small" as="span">
+                Du kan be om innsyn, retting eller sletting ved å kontakte
+                hei@pmdd.no.
+              </Text>
+            </li>
+          </ul>
+          <Text type="small">
+            Les hele{" "}
+            <Link href="/personvern" className={styles.lenke}>
+              personvernerklæringen
+            </Link>
+            .
+          </Text>
+        </section>
         <div ref={feilRef} role="alert" tabIndex={-1} className={styles.feil}>
           {feilmelding && <Text>{feilmelding}</Text>}
         </div>
