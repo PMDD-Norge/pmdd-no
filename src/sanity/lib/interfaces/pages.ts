@@ -426,6 +426,7 @@ export interface AktivitetDocument extends SanityBase {
   title: string;
   ingress?: string;
   richText?: PortableTextBlock[];
+  paameldingAapen?: boolean;
   detaljer?: {
     dato?: string;
     tid?: string;

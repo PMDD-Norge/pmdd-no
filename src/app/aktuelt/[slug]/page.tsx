@@ -10,6 +10,7 @@ import Breadcrumbs from "@/components/breadcrumbs/Breadcrumbs";
 import Text from "@/components/text/Text";
 import { RichText } from "@/components/richText/RichText";
 import LinkButton from "@/components/linkButton/LinkButton";
+import PaameldingSkjema from "@/components/aktivitet/paamelding/PaameldingSkjema";
 import SanityNextImage from "@/components/image/sanityImage";
 import { lagAktivitetSlugs } from "@/utils/aktivitetSlug";
 import { OVERORDNEDE_SIDER } from "@/utils/breadcrumbs";
@@ -60,8 +61,20 @@ export default async function AktivitetPage({ params }: PageProps) {
 
   if (!aktivitet) return <PMDDErrorMessage />;
 
-  const { aktivitetstype, title, ingress, richText, detaljer, involverte } =
-    aktivitet;
+  const {
+    _id,
+    aktivitetstype,
+    title,
+    ingress,
+    richText,
+    detaljer,
+    involverte,
+    paameldingAapen,
+  } = aktivitet;
+  const erAvholdt =
+    !!detaljer?.dato &&
+    detaljer.dato <
+      new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Oslo" });
   const detaljbokser = [
     { label: "Dato", verdi: formatDato(detaljer?.dato) },
     { label: "Tid", verdi: detaljer?.tid },
@@ -116,6 +129,10 @@ export default async function AktivitetPage({ params }: PageProps) {
       {detaljer?.lenke?.title && <LinkButton link={detaljer.lenke} />}
 
       {richText && <RichText value={richText} />}
+
+      {paameldingAapen && !erAvholdt && _id && (
+        <PaameldingSkjema aktivitetId={_id} tittel={title} />
+      )}
 
       {personer.length > 0 && (
         <section className={styles.involverte}>

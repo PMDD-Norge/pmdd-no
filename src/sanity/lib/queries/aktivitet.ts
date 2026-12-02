@@ -48,7 +48,8 @@ export const ALL_AKTIVITETER_QUERY = `
 export const AKTIVITET_BY_ID_QUERY = `
 *[_type == "aktivitet" && _id == $id][0] {
   ${AKTIVITET_FIELDS},
-  richText
+  richText,
+  "paameldingAapen": paamelding.aapen == true
 }
 `;
 

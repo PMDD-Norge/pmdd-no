@@ -1,0 +1,25 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-S, 1rem);
+  align-self: stretch;
+  max-width: 36rem;
+}
+
+.skjema {
+  display: flex;
+  flex-direction: column;
+  gap: var(--Spacing-S, 1rem);
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.feil {
+  color: #b3261e;
+}
