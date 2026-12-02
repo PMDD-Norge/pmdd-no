@@ -178,12 +178,7 @@ const PaameldingSkjema = ({
           </Link>
           .
         </Text>
-        <div
-          ref={feilRef}
-          role="alert"
-          tabIndex={-1}
-          className={styles.feil}
-        >
+        <div ref={feilRef} role="alert" tabIndex={-1} className={styles.feil}>
           {feilmelding && <Text>{feilmelding}</Text>}
         </div>
         <div className={styles.knapp}>
