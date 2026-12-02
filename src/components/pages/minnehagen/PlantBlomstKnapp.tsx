@@ -17,7 +17,11 @@ export default function PlantBlomstKnapp({ callToAction }: Props) {
       <Button onClick={() => setIsOpen(true)} type="primary" size="small">
         Plant en blomst
       </Button>
-      <BlomstModal isOpen={isOpen} onClose={() => setIsOpen(false)} callToAction={callToAction} />
+      <BlomstModal
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        callToAction={callToAction}
+      />
     </>
   );
 }

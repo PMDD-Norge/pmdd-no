@@ -16,8 +16,8 @@
   box-sizing: border-box;
 
   border-radius: 0.5rem;
-  border: 0.7px solid #E3F6F0;
-  background: #FFF;
+  border: 0.7px solid #e3f6f0;
+  background: #fff;
 
   font-family: var(--font-inter);
   font-size: 0.875rem;
@@ -28,6 +28,14 @@
   &:focus {
     outline: none;
     border-color: var(--Teal);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--Teal);
+    outline-offset: 2px;
+  }
+  &[aria-invalid="true"] {
+    border-color: #c0392b;
+    border-width: 2px;
   }
   &:disabled {
     opacity: 0.5;

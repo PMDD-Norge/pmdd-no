@@ -20,13 +20,13 @@ export const MobileMenuButton = () => {
     // Listen for both toggle events and complete events
     window.addEventListener(
       "toggle-mobile-menu-complete",
-      handleMenuStateChange as EventListener
+      handleMenuStateChange as EventListener,
     );
-    
+
     return () => {
       window.removeEventListener(
         "toggle-mobile-menu-complete",
-        handleMenuStateChange as EventListener
+        handleMenuStateChange as EventListener,
       );
     };
   }, []);
@@ -35,7 +35,7 @@ export const MobileMenuButton = () => {
     const newState = !isOpen;
     setIsOpen(newState);
     window.dispatchEvent(
-      new CustomEvent("toggle-mobile-menu", { detail: newState })
+      new CustomEvent("toggle-mobile-menu", { detail: newState }),
     );
   };
 

@@ -17,7 +17,7 @@ const extractTextFromBlock = (value: PortableTextBlock): string => {
 };
 
 const isImageBlock = (
-  block: PortableTextBlock
+  block: PortableTextBlock,
 ): block is PortableTextBlock & { asset: { _ref: string }; _key: string } => {
   return (
     block?._type === "image" &&
@@ -35,7 +35,7 @@ const isImageBlock = (
 
 const buildRichTextComponents = (
   paragraphType: TextType,
-  smallerHeadings: boolean
+  smallerHeadings: boolean,
 ): Partial<PortableTextReactComponents> => ({
   block: {
     h2: ({ children, value }) => {
@@ -147,7 +147,7 @@ export const RichText = ({
 
   const richTextComponents = buildRichTextComponents(
     paragraphType,
-    smallerHeadings
+    smallerHeadings,
   );
 
   if (flat) {
@@ -171,7 +171,7 @@ export const RichText = ({
       }
 
       const getFirstChildText = (
-        block: PortableTextBlock
+        block: PortableTextBlock,
       ): string | undefined => {
         const children = block.children as TextChild[];
         return children?.[0]?.text;

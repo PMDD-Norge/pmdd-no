@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Text from "@/components/text/Text";
 import Button from "@/components/buttons/Button";
@@ -8,7 +8,9 @@ import InputField from "@/components/forms/inputField/InputField";
 import InputTextArea from "@/components/forms/inputTextArea/InputTextArea";
 import styles from "./paameldingSkjema.module.css";
 
-type Status = "idle" | "sender" | "sendt" | "feil";
+type Status = "idle" | "sender" | "sendt";
+
+const EPOST_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const PaameldingSkjema = ({
   aktivitetId,
@@ -23,12 +25,39 @@ const PaameldingSkjema = ({
   const [kommentar, setKommentar] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [navnFeil, setNavnFeil] = useState("");
+  const [epostFeil, setEpostFeil] = useState("");
   const [feilmelding, setFeilmelding] = useState("");
+  const takkRef = useRef<HTMLHeadingElement>(null);
+  const feilRef = useRef<HTMLDivElement>(null);
+
+  // Flytter fokus til bekreftelsen, slik at skjermleser og tastaturbrukere
+  // får med seg at påmeldingen gikk gjennom
+  useEffect(() => {
+    if (status === "sendt") takkRef.current?.focus();
+  }, [status]);
 
   const sendInn = async (e: FormEvent) => {
     e.preventDefault();
-    setStatus("sender");
+    if (status === "sender") return;
+
+    const nyttNavnFeil = navn.trim() ? "" : "Skriv inn navnet ditt.";
+    const nyEpostFeil = !epost.trim()
+      ? "Skriv inn e-postadressen din."
+      : !EPOST_REGEX.test(epost.trim())
+        ? "E-postadressen ser ikke riktig ut. Den må se slik ut: navn@eksempel.no."
+        : "";
+    setNavnFeil(nyttNavnFeil);
+    setEpostFeil(nyEpostFeil);
     setFeilmelding("");
+    if (nyttNavnFeil || nyEpostFeil) {
+      document
+        .getElementById(nyttNavnFeil ? "paamelding-navn" : "paamelding-epost")
+        ?.focus();
+      return;
+    }
+
+    setStatus("sender");
     try {
       const res = await fetch("/api/paamelding", {
         method: "POST",
@@ -45,61 +74,78 @@ const PaameldingSkjema = ({
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setFeilmelding(data.error ?? "Noe gikk galt. Prøv igjen.");
-        setStatus("feil");
+        setStatus("idle");
+        feilRef.current?.focus();
         return;
       }
       setStatus("sendt");
     } catch {
       setFeilmelding("Noe gikk galt. Sjekk nettforbindelsen og prøv igjen.");
-      setStatus("feil");
+      setStatus("idle");
+      feilRef.current?.focus();
     }
   };
 
   if (status === "sendt") {
+    const fornavn = navn.trim().split(/\s+/)[0];
     return (
-      <section className={styles.container} aria-live="polite">
-        <Text type="h4" as="h2">
-          Takk for påmeldingen!
-        </Text>
+      <section className={styles.container} aria-labelledby="paamelding-takk">
+        <h2
+          id="paamelding-takk"
+          ref={takkRef}
+          tabIndex={-1}
+          className={styles.takkTittel}
+        >
+          <Text type="h4" as="span">
+            Du er påmeldt!
+          </Text>
+        </h2>
         <Text>
-          Vi har sendt en bekreftelse til {epost}. Sjekk søppelpost hvis du ikke
-          finner den.
+          Tusen takk, {fornavn}! Vi gleder oss til å se deg. Vi har sendt en
+          bekreftelse med praktisk informasjon til {epost}. Dukker den ikke opp
+          i løpet av noen minutter, kan du sjekke søppelpost-mappen.
         </Text>
       </section>
     );
   }
 
   return (
-    <section className={styles.container}>
-      <Text type="h4" as="h2">
-        Meld deg på
-      </Text>
+    <section className={styles.container} aria-labelledby="paamelding-tittel">
+      <h2 id="paamelding-tittel">
+        <Text type="h4" as="span">
+          Meld deg på
+        </Text>
+      </h2>
       <form
         className={styles.skjema}
         onSubmit={sendInn}
+        noValidate
         aria-label={`Påmelding til ${tittel}`}
       >
+        <Text type="small">Felt merket «obligatorisk» må fylles ut.</Text>
         <InputField
-          label="Navn *"
+          label="Navn (obligatorisk)"
           id="paamelding-navn"
           value={navn}
           onChange={setNavn}
           maxLength={100}
           autoComplete="name"
+          error={navnFeil}
           required
         />
         <InputField
-          label="E-post *"
+          label="E-post (obligatorisk)"
           id="paamelding-epost"
           type="email"
           value={epost}
           onChange={setEpost}
           maxLength={200}
           autoComplete="email"
+          error={epostFeil}
           required
         />
         <InputField
-          label="Telefon"
+          label="Telefon (valgfritt)"
           id="paamelding-telefon"
           type="tel"
           value={telefon}
@@ -108,7 +154,7 @@ const PaameldingSkjema = ({
           autoComplete="tel"
         />
         <InputTextArea
-          label="Kommentar (f.eks. allergier eller spørsmål)"
+          label="Kommentar (valgfritt), for eksempel spørsmål eller praktiske behov"
           id="paamelding-kommentar"
           value={kommentar}
           onChange={setKommentar}
@@ -126,21 +172,30 @@ const PaameldingSkjema = ({
         />
         <Text type="small">
           Opplysningene brukes til å administrere påmeldingen til denne
-          aktiviteten, og deles med ansvarlig for aktiviteten. Se{" "}
-          <Link href="/personvern">personvernerklæringen</Link>.
+          aktiviteten, og deles med ansvarlig for aktiviteten. Les mer i{" "}
+          <Link href="/personvern" className={styles.lenke}>
+            personvernerklæringen
+          </Link>
+          .
         </Text>
-        {feilmelding && (
-          <div role="alert" className={styles.feil}>
-            <Text>{feilmelding}</Text>
-          </div>
-        )}
-        <Button
-          loading={status === "sender"}
-          disabled={status === "sender" || !navn.trim() || !epost.trim()}
-          ariaBusy={status === "sender"}
+        <div
+          ref={feilRef}
+          role="alert"
+          tabIndex={-1}
+          className={styles.feil}
         >
-          Meld meg på
-        </Button>
+          {feilmelding && <Text>{feilmelding}</Text>}
+        </div>
+        <div className={styles.knapp}>
+          <Button
+            size="small"
+            loading={status === "sender"}
+            ariaDisabled={status === "sender"}
+            ariaBusy={status === "sender"}
+          >
+            Meld meg på
+          </Button>
+        </div>
       </form>
     </section>
   );

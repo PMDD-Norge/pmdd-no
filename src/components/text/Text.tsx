@@ -64,7 +64,7 @@ const Text = ({
       className: generatedClassName,
       id: id,
     },
-    children
+    children,
   );
 };
 

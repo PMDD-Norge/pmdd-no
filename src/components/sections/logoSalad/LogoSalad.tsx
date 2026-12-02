@@ -14,7 +14,7 @@ const LogoSalad = ({ logoSalad }: { logoSalad: LogoSaladObject }) => {
                   <li key={logo._key}>
                     <SanityNextImage image={logo} />
                   </li>
-                )
+                ),
             )}
           </ul>
         )}

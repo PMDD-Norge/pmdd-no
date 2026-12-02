@@ -12,9 +12,10 @@ const Card = ({ link }: { link: SanityLink }) => {
   const newTab = link.newTab;
   const target = newTab ? "_blank" : undefined;
   const rel = newTab ? "noopener noreferrer" : undefined;
-  
+
   // Check if this is an external link or explicitly marked to open in new tab
-  const shouldShowExternalIcon = link.type === LinkType.External || isExternalLink(href) || newTab;
+  const shouldShowExternalIcon =
+    link.type === LinkType.External || isExternalLink(href) || newTab;
 
   return (
     <Link

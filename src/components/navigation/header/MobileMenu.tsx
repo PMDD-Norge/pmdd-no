@@ -21,7 +21,7 @@ const MobileMenu = ({ sidebarLinks, sidebarCtas }: Props) => {
 
     // Notify button component to update its state
     window.dispatchEvent(
-      new CustomEvent("toggle-mobile-menu-complete", { detail: false })
+      new CustomEvent("toggle-mobile-menu-complete", { detail: false }),
     );
 
     // Re-enable scrolling after a short delay
@@ -44,7 +44,7 @@ const MobileMenu = ({ sidebarLinks, sidebarCtas }: Props) => {
 
     window.addEventListener(
       "toggle-mobile-menu",
-      handleToggle as EventListener
+      handleToggle as EventListener,
     );
 
     return () => {
@@ -52,7 +52,7 @@ const MobileMenu = ({ sidebarLinks, sidebarCtas }: Props) => {
       document.body.style.overflow = "";
       window.removeEventListener(
         "toggle-mobile-menu",
-        handleToggle as EventListener
+        handleToggle as EventListener,
       );
     };
   }, []);

@@ -41,6 +41,7 @@ const InputTextArea = ({
         rows={rows}
         disabled={disabled}
         aria-required={required}
+        aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
       />
       <div className={styles.bunn}>

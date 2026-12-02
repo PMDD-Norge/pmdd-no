@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { useCart } from './CartContext';
-import buttonStyles from '@/components/buttons/button.module.css';
+import Link from "next/link";
+import { useCart } from "./CartContext";
+import buttonStyles from "@/components/buttons/button.module.css";
 
 const CartLink = () => {
   const { cart } = useCart();

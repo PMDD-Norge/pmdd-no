@@ -18,9 +18,9 @@ const Header = ({ navigation, assets }: HeaderProps) => {
   const sidebarCtas = navigation?.sidebar?.callToActionField;
 
   // Debug logging
-  if (typeof window !== 'undefined') {
-    console.log('Header - navigation.main:', navigation?.main);
-    console.log('Header - CTAs:', ctas);
+  if (typeof window !== "undefined") {
+    console.log("Header - navigation.main:", navigation?.main);
+    console.log("Header - CTAs:", ctas);
   }
 
   return (

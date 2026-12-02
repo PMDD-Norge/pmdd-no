@@ -1,9 +1,6 @@
 import { CallToActionObject } from "@/sanity/lib/interfaces/pages";
 import styles from "./callToAction.module.css";
-import {
-  ColorTheme,
-  ImagePosition,
-} from "@/sanity/lib/interfaces/appearance";
+import { ColorTheme, ImagePosition } from "@/sanity/lib/interfaces/appearance";
 import SanityNextImage from "@/components/image/sanityImage";
 import Text from "@/components/text/Text";
 import { RichText } from "@/components/richText/RichText";

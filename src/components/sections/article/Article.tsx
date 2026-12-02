@@ -59,7 +59,12 @@ const Article = ({ article }: { article: ArticleObject }) => {
     <article className={theme} id={article._key}>
       <div
         className={`sectionWrapperRow ${styles.articleLayout}`}
-        style={{ "--image-position": imagePosition === ImagePosition.Right ? "row-reverse" : "row" } as React.CSSProperties}
+        style={
+          {
+            "--image-position":
+              imagePosition === ImagePosition.Right ? "row-reverse" : "row",
+          } as React.CSSProperties
+        }
       >
         {renderMedia()}
         <div className={styles.content}>

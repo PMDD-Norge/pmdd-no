@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import Script from 'next/script';
-import Text from '@/components/text/Text';
-import styles from './merch.module.css';
+import Script from "next/script";
+import Text from "@/components/text/Text";
+import styles from "./merch.module.css";
 
 const MerchEmbed = () => {
   return (

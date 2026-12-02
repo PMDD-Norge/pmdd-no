@@ -23,3 +23,28 @@
 .feil {
   color: #b3261e;
 }
+
+.knapp {
+  display: flex;
+}
+
+.takkTittel {
+  margin: 0;
+
+  &:focus {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--Teal);
+    outline-offset: 4px;
+  }
+}
+
+.lenke {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.feil:focus {
+  outline: none;
+}

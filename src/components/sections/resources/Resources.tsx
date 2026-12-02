@@ -68,7 +68,7 @@ const Resources = ({ resources }: ResourcesProps) => {
   const totalResourceCount =
     groupedLinks?.reduce(
       (total, group) => total + (group.links?.length || 0),
-      0
+      0,
     ) ?? 0;
 
   const [visibleItemCount, setVisibleItemCount] = useState(itemsPerLoad);

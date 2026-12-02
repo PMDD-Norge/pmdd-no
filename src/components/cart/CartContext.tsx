@@ -1,7 +1,14 @@
-'use client';
+"use client";
 
-import { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
-import { ShopifyCart } from '@/utils/shopify';
+import {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useEffect,
+  ReactNode,
+} from "react";
+import { ShopifyCart } from "@/utils/shopify";
 
 interface CartContextType {
   isOpen: boolean;
@@ -22,14 +29,18 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   // Hent eksisterende cart fra cookie på mount
   useEffect(() => {
-    fetch('/api/nettbutikk/cart')
+    fetch("/api/nettbutikk/cart")
       .then((res) => res.json())
-      .then((data) => { if (data.cart) setCart(data.cart); })
+      .then((data) => {
+        if (data.cart) setCart(data.cart);
+      })
       .catch(() => {});
   }, []);
 
   return (
-    <CartContext.Provider value={{ isOpen, cart, openCart, closeCart, setCart }}>
+    <CartContext.Provider
+      value={{ isOpen, cart, openCart, closeCart, setCart }}
+    >
       {children}
     </CartContext.Provider>
   );
@@ -37,6 +48,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
 export function useCart() {
   const ctx = useContext(CartContext);
-  if (!ctx) throw new Error('useCart må brukes innenfor CartProvider');
+  if (!ctx) throw new Error("useCart må brukes innenfor CartProvider");
   return ctx;
 }

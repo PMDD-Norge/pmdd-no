@@ -45,6 +45,7 @@ const InputField = ({
         disabled={disabled}
         autoComplete={autoComplete}
         aria-required={required}
+        aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
       />
       {error && (
