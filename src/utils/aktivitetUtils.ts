@@ -13,6 +13,23 @@ export const formatDato = (dato?: string) => {
   });
 };
 
+// Som formatDato, men uten årstall når aktiviteten er i inneværende år
+export const formatDatoKort = (dato?: string) => {
+  if (!dato) return null;
+  const erDetteAaret =
+    dato.slice(0, 4) ===
+    new Date()
+      .toLocaleDateString("sv-SE", { timeZone: "Europe/Oslo" })
+      .slice(0, 4);
+  return new Date(dato).toLocaleDateString("nb-NO", {
+    weekday: "long",
+    ...(erDetteAaret ? {} : { year: "numeric" }),
+    month: "long",
+    day: "numeric",
+    timeZone: "Europe/Oslo",
+  });
+};
+
 // Dagens dato (ÅÅÅÅ-MM-DD) i norsk tid. Aktiviteter er "kommende" til og med
 // dagen de holdes.
 const idagOslo = () =>

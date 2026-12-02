@@ -2,6 +2,7 @@ import { createClient } from "@sanity/client";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createHash } from "node:crypto";
+import { formatDatoKort } from "@/utils/aktivitetUtils";
 
 const limiter = new Map<string, { count: number; reset: number }>();
 const MAX = 5;
@@ -193,8 +194,11 @@ export async function POST(req: NextRequest) {
     // Første ansvarlig er avsendernavn. Svar går til alle ansvarlige.
     const ansvarligNavn = ansvarlige[0].navn || "PMDD Norge";
     const ansvarligEposter = ansvarlige.map((a) => a.epost);
+    const kontakt = ansvarlige
+      .map((a) => (a.navn ? `${a.navn} (${a.epost})` : a.epost))
+      .join(" eller ");
     const detaljer = [
-      aktivitet.dato && `Dato: ${aktivitet.dato}`,
+      aktivitet.dato && `Dato: ${formatDatoKort(aktivitet.dato)}`,
       aktivitet.tid && `Tid: ${aktivitet.tid}`,
       aktivitet.sted && `Sted: ${aktivitet.sted}`,
     ].filter(Boolean) as string[];
@@ -204,7 +208,7 @@ export async function POST(req: NextRequest) {
       `Vi har registrert påmeldingen din til «${aktivitet.title}».`,
       detaljer.join("\n"),
       paamelding.bekreftelsestekst,
-      `Har du spørsmål eller må melde deg av? Svar på denne e-posten.`,
+      `Har du spørsmål eller må melde deg av? Ta kontakt med ${kontakt}.`,
       `Hilsen\n${ansvarligNavn}\nPMDD Norge`,
     ]
       .filter(Boolean)
@@ -217,10 +221,10 @@ export async function POST(req: NextRequest) {
 
     await resend.emails
       .send({
-        from: `${ansvarligNavn} (PMDD Norge) <noreply@pmdd.no>`,
+        from: `${ansvarligNavn} (PMDD Norge) <paamelding@pmdd.no>`,
         replyTo: ansvarligEposter,
         to: epost,
-        subject: `Bekreftelse: ${aktivitet.title}`,
+        subject: `Bekreftelse på påmelding: ${aktivitet.title}`,
         text: tekst,
         html,
       })
@@ -250,7 +254,7 @@ export async function POST(req: NextRequest) {
     const kopi = process.env.PAAMELDING_KOPI_EPOST;
     await resend.emails
       .send({
-        from: "PMDD Norge påmelding <noreply@pmdd.no>",
+        from: "PMDD Norge påmelding <paamelding@pmdd.no>",
         to: ansvarligEposter,
         ...(kopi && { bcc: kopi }),
         replyTo: epost,
