@@ -174,7 +174,7 @@ const PaameldingSkjema = ({
           className={styles.personvern}
           aria-labelledby="paamelding-personvern"
         >
-          <h3 id="paamelding-personvern">
+          <h3 id="paamelding-personvern" className={styles.personvernTittel}>
             <Text type="label" as="span">
               Slik behandler vi opplysningene dine
             </Text>
